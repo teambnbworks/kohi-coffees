@@ -1413,3 +1413,32 @@ main {
 @media (prefers-reduced-motion: reduce) {
   .hero-cup-card, .floating-bean, .marquee-track { animation: none !important; }
 }
+
+
+/* FINISHING MOTION + RESPONSIVE PRODUCT GRID */
+@media (min-width: 1101px) {
+  .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  .product-image { height: 330px; }
+}
+@media (min-width: 701px) and (max-width: 1100px) {
+  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.about-photo, .sustain-photo, .location-image {
+  background-size: 100% 100%;
+  transition: background-size 1s ease, filter .8s ease;
+}
+.about-visual:hover .about-photo,
+.sustain-image:hover .sustain-photo,
+.locations:hover .location-image { background-size: 112% 112%; }
+.product-image::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border: 1px solid rgba(242,229,197,.0);
+  transition: border-color .5s ease, inset .5s ease;
+}
+.product-card:hover .product-image::before {
+  inset: 12px;
+  border-color: rgba(242,229,197,.55);
+}
