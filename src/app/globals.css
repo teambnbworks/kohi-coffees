@@ -1565,3 +1565,104 @@ main {
     filter: none;
   }
 }
+
+
+/* THE FIRST POUR — premium Kohi opening moment */
+.kohi-intro {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 50% 48%, rgba(111,75,48,.42) 0%, rgba(44,27,20,.2) 35%, transparent 68%),
+    #21150f;
+  animation: kohi-intro-exit .65s cubic-bezier(.76,0,.24,1) 1.75s forwards;
+  pointer-events: auto;
+}
+.kohi-intro::before,
+.kohi-intro::after {
+  content: "";
+  position: absolute;
+  width: min(76vw, 650px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(212,180,122,.13);
+  border-radius: 50%;
+  z-index: -1;
+}
+.kohi-intro::after {
+  width: min(58vw, 490px);
+  border-color: rgba(212,180,122,.09);
+}
+.kohi-intro-ring {
+  position: absolute;
+  width: min(58vw, 460px);
+  aspect-ratio: 1;
+  border: 1px solid rgba(212,180,122,.7);
+  border-radius: 50%;
+  box-shadow: 0 0 45px rgba(212,180,122,.12), inset 0 0 45px rgba(212,180,122,.06);
+}
+.kohi-intro-ring::before,
+.kohi-intro-ring::after {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border: 1px dashed rgba(212,180,122,.25);
+  border-radius: 50%;
+}
+.kohi-intro-ring::after {
+  inset: -12px;
+  border-style: solid;
+  border-color: rgba(212,180,122,.12);
+}
+.kohi-intro-logo {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: min(38vw, 230px);
+  max-height: 180px;
+  object-fit: contain;
+  filter: drop-shadow(0 12px 30px rgba(0,0,0,.28));
+}
+.kohi-intro-bean {
+  position: absolute;
+  width: 15px;
+  height: 25px;
+  margin: -115px 0 0 145px;
+  border-radius: 50%;
+  border: 1px solid rgba(242,229,197,.7);
+  background: linear-gradient(135deg, #b58a55, #563522 75%);
+  box-shadow: 0 5px 16px rgba(0,0,0,.25);
+}
+.kohi-intro-bean::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 3px;
+  width: 1px;
+  height: 18px;
+  background: rgba(242,229,197,.65);
+  transform: rotate(13deg);
+}
+.kohi-intro-line {
+  position: absolute;
+  bottom: calc(50% - 145px);
+  width: 92px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #d4b47a, transparent);
+  transform-origin: center;
+}
+@keyframes kohi-intro-exit {
+  to { opacity: 0; visibility: hidden; }
+}
+@media (max-width: 600px) {
+  .kohi-intro-ring { width: 72vw; }
+  .kohi-intro-logo { width: min(54vw, 205px); }
+  .kohi-intro-bean { margin-left: 112px; margin-top: -100px; }
+  .kohi-intro-line { bottom: calc(50% - 125px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kohi-intro { display: none !important; animation: none !important; }
+}
