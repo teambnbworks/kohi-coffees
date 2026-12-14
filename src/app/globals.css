@@ -1499,3 +1499,69 @@ main {
     transition: none !important;
   }
 }
+
+
+/* LOGO IMAGE ONLY — no text fallback/duplicate wordmark */
+.brand {
+  display: inline-flex;
+  flex-direction: row;
+  align-items: center;
+  line-height: 1;
+  letter-spacing: 0;
+}
+.brand-logo-image {
+  display: block;
+  width: 100px;
+  height: 78px;
+  max-height: 68px;
+  object-fit: contain;
+  object-position: left center;
+}
+.footer-logo-image {
+  width: 112px;
+  height: 88px;
+  max-height: 76px;
+}
+.brand-image-fallback { display: none !important; }
+
+/* Consistent, subtle image hover motion across the full page */
+.about-visual,
+.menu-visual,
+.sustain-image,
+.product-card,
+.locations,
+.experience {
+  overflow: hidden;
+}
+.about-visual:hover .about-photo,
+.menu-visual:hover .menu-photo,
+.sustain-image:hover .sustain-photo,
+.locations:hover .location-image,
+.experience:hover .experience-image {
+  transform: scale(1.045);
+  filter: saturate(1.12);
+}
+.product-card:hover .product-image {
+  transform: scale(1.035);
+  filter: saturate(1.12);
+}
+.about-photo,
+.menu-photo,
+.sustain-photo,
+.location-image,
+.experience-image,
+.product-image {
+  will-change: transform;
+  transition: transform .75s cubic-bezier(.2,.8,.2,1), filter .75s ease;
+}
+@media (hover: none), (pointer: coarse) {
+  .about-visual:hover .about-photo,
+  .menu-visual:hover .menu-photo,
+  .sustain-image:hover .sustain-photo,
+  .locations:hover .location-image,
+  .experience:hover .experience-image,
+  .product-card:hover .product-image {
+    transform: none;
+    filter: none;
+  }
+}
