@@ -77,10 +77,11 @@ const values = [
 ];
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 35 },
+  hidden: { opacity: 0, y: 35, filter: "blur(9px)" },
   visible: {
     opacity: 1,
     y: 0,
+    filter: "blur(0px)",
     transition: { duration: 0.8, ease: [0.22, 1, 0.36, 1] as const },
   },
 };
@@ -236,9 +237,9 @@ export default function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.5 }}
           >
-            A passion for exceptional coffee.
+            A Japanese-Brazilian coffee story.
             <br />
-            A culture built around extraordinary experiences.
+            Rich aroma, full body, moments worth sharing.
           </motion.p>
 
           <motion.a
