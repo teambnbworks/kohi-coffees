@@ -164,23 +164,12 @@ export default function Home() {
       <nav className="navbar">
         <a href="#home" className="brand" aria-label="Kohi Coffees Home">
           <img
+            className="brand-logo-image"
             src="https://kohicoffees.com/wp-content/uploads/2026/05/Kohi-Coffees.png"
             alt="Kohi Coffees"
-            onError={(event) => {
-              event.currentTarget.style.display = "none";
-              const fallback = event.currentTarget.nextElementSibling as HTMLElement | null;
-              if (fallback) fallback.style.display = "block";
-            }}
-            style={{
-              display: "block",
-              width: "100px",
-              maxHeight: "68px",
-              height: "auto",
-              objectFit: "contain",
-              objectPosition: "left center",
-            }}
+            width="100"
+            height="78"
           />
-          <span className="brand-image-fallback">Kōhi</span>
         </a>
 
         <div className="nav-links">
@@ -617,23 +606,12 @@ export default function Home() {
               aria-label="Kohi Coffees Home"
             >
               <img
+                className="brand-logo-image footer-logo-image"
                 src="https://kohicoffees.com/wp-content/uploads/2026/05/Kohi-Coffees.png"
                 alt="Kohi Coffees"
-                onError={(event) => {
-                  event.currentTarget.style.display = "none";
-                  const fallback = event.currentTarget.nextElementSibling as HTMLElement | null;
-                  if (fallback) fallback.style.display = "block";
-                }}
-                style={{
-                  display: "block",
-                  width: "112px",
-                  maxHeight: "76px",
-                  height: "auto",
-                  objectFit: "contain",
-                  objectPosition: "left center",
-                }}
+                width="112"
+                height="88"
               />
-              <span className="brand-image-fallback">Kōhi</span>
             </a>
             <p>
               Exceptional coffee.
