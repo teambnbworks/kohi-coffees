@@ -23,23 +23,31 @@ const products = [
     category: "COFFEE CAPSULES",
     description: "Exceptional coffee. Effortlessly prepared.",
     image:
-      "https://images.unsplash.com/photo-1559056199-641a0ac8b55e?w=900&q=85",
+      "https://kohicoffees.com/wp-content/uploads/2026/05/nespresso-pods.jpg",
   },
   {
     number: "02",
     name: "Specialty Coffee",
     category: "FRESHLY ROASTED",
-    description: "Discover the character of carefully selected beans.",
+    description: "Discover distinctive origins and carefully selected beans.",
     image:
-      "https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=900&q=85",
+      "https://kohicoffees.com/wp-content/uploads/2026/05/speciality-coffee-1.jpeg",
   },
   {
     number: "03",
     name: "Gourmet Roastery",
     category: "ARTISAN ROASTING",
-    description: "A deeper appreciation of every single roast.",
+    description: "Small-batch roasting, guided by craft and precision.",
     image:
-      "https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=900&q=85",
+      "https://kohicoffees.com/wp-content/uploads/2026/05/roastery.jpg",
+  },
+  {
+    number: "04",
+    name: "Seasonal Signatures",
+    category: "MADE TO BE DISCOVERED",
+    description: "A colourful collection of refreshing Kohi favourites.",
+    image:
+      "https://kohicoffees.com/wp-content/uploads/2026/05/seasonal-offerings.jpg",
   },
 ];
 
@@ -169,6 +177,7 @@ export default function Home() {
         <div className="nav-links">
           <a href="#about">Our Story</a>
           <a href="#products">Coffee</a>
+          <a href="#menu">Menu</a>
           <a href="#services">What We Do</a>
           <a href="#locations">Locations</a>
         </div>
@@ -187,6 +196,20 @@ export default function Home() {
         <div className="hero-image" />
 
         <div className="hero-overlay" />
+
+        <div className="hero-art" aria-hidden="true">
+          <div className="hero-orbit" />
+          <div className="hero-cup-card">
+            <span className="hero-card-label">A MOMENT OF KŌHI</span>
+          </div>
+          <div className="floating-bean bean-one" />
+          <div className="floating-bean bean-two" />
+          <div className="floating-bean bean-three" />
+          <div className="hero-art-note">
+            <span>JAPANESE HERITAGE</span>
+            <strong>BRAZILIAN SOUL</strong>
+          </div>
+        </div>
 
         <div className="hero-content">
           <motion.div
@@ -240,6 +263,16 @@ export default function Home() {
         <div className="hero-index">01 — 04</div>
       </section>
 
+      <div className="coffee-marquee" aria-label="Kohi coffee, culture and craft">
+        <div className="marquee-track">
+          {Array.from({ length: 2 }).map((_, index) => (
+            <span key={index}>
+              KŌHI COFFEE <b>✳</b> JAPANESE HERITAGE <b>✳</b> BRAZILIAN SOUL <b>✳</b> CRAFTED WITH PURPOSE <b>✳</b> COFFEE CULTURE <b>✳</b>
+            </span>
+          ))}
+        </div>
+      </div>
+
       {/* INTRODUCTION */}
       <section className="welcome section-pad" id="welcome">
         <Reveal>
@@ -255,9 +288,10 @@ export default function Home() {
 
         <div className="welcome-bottom">
           <p>
-            Coffee is more than a daily ritual. It is a moment to pause, a
-            reason to connect and an experience worth remembering. At Kohi,
-            we bring all three together.
+            Born from a Japanese-Brazilian coffee heritage, Kohi brings
+            together the cultivation traditions of Chichijima, Japan and
+            Paraná, Brazil — celebrating rich aroma, full body and every
+            meaningful moment around a cup.
           </p>
           <a href="#about" className="text-link">
             GET TO KNOW US <ArrowUpRight size={16} />
@@ -279,10 +313,10 @@ export default function Home() {
             Driven by <i>coffee.</i>
           </h2>
           <p>
-            Kohi Coffees is built around a simple belief: great coffee brings
-            people together. From carefully sourced beans to thoughtfully
-            crafted experiences, we celebrate the art, science and culture of
-            coffee.
+            Our story brings together Japanese coffee-growing knowledge and
+            Brazilian farming traditions. Today, that heritage inspires every
+            blend, every roast and every experience — with a focus on quality,
+            innovation, sustainability and community.
           </p>
           <a href="#mission" className="light-link">
             OUR STORY <ArrowUpRight size={16} />
@@ -390,6 +424,36 @@ export default function Home() {
         </div>
       </section>
 
+      {/* MENU HIGHLIGHTS */}
+      <section className="menu-highlights section-pad" id="menu">
+        <Reveal className="menu-visual">
+          <div className="menu-photo" />
+          <div className="menu-photo-caption">THE KOHI MENU · MADE FOR EVERY MOOD</div>
+        </Reveal>
+        <Reveal className="menu-copy">
+          <div className="eyebrow dark-eyebrow">
+            <span /> A TASTE OF KOHI
+          </div>
+          <h2>
+            Your next
+            <br />
+            favourite <i>ritual.</i>
+          </h2>
+          <p>
+            From comforting classics to refreshing signatures, discover
+            something worth coming back for.
+          </p>
+          <div className="menu-tags">
+            {["Kohi Latte", "Cortado", "Cappuccino", "Flat White", "Spanish Latte", "Matcha Latte", "Karak Chai", "Japanese Cheesecake"].map((item) => (
+              <span key={item}>{item}</span>
+            ))}
+          </div>
+          <a href="#contact" className="text-link">
+            DISCOVER THE KOHI EXPERIENCE <ArrowUpRight size={16} />
+          </a>
+        </Reveal>
+      </section>
+
       {/* SUSTAINABILITY */}
       <section className="sustainability section-pad">
         <Reveal className="sustain-image">
@@ -407,9 +471,9 @@ export default function Home() {
             <i>Better future.</i>
           </h2>
           <p>
-            We believe the future of coffee should be as thoughtful as its
-            flavour. Sustainability is an important part of how we think,
-            source and grow.
+            From plant-based, biodegradable coffee pods to more thoughtful
+            business practices, we keep exploring ways to make great coffee
+            with a lighter footprint.
           </p>
           <a href="#contact" className="light-link">
             EXPLORE OUR APPROACH <ArrowUpRight size={16} />
@@ -568,10 +632,12 @@ export default function Home() {
               <a href="#products">Our Coffee</a>
               <a href="#services">What We Do</a>
               <a href="#locations">Locations</a>
+              <a href="#menu">Menu</a>
             </div>
             <div>
               <span>CONNECT</span>
-              <a href="mailto:hello@kohicoffees.com">Email Us</a>
+              <a href="https://www.instagram.com/kohicoffees/?hl=en" target="_blank" rel="noreferrer">Instagram</a>
+              <a href="https://kohicoffees.com/" target="_blank" rel="noreferrer">Official Website</a>
               <a href="#contact">Franchise</a>
               <a href="#contact">Get In Touch</a>
             </div>
