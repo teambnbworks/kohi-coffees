@@ -1212,3 +1212,230 @@ main {
     display: none;
   }
 }
+
+/* KOHI BRAND EXPERIENCE UPGRADE */
+.hero-art {
+  position: absolute;
+  z-index: 2;
+  right: 9%;
+  top: 13%;
+  width: min(34vw, 430px);
+  height: 470px;
+  perspective: 1100px;
+  pointer-events: none;
+}
+.hero-orbit {
+  position: absolute;
+  width: 360px;
+  height: 360px;
+  right: 0;
+  top: 26px;
+  border: 1px solid rgba(242,229,197,.26);
+  border-radius: 50%;
+  transform: rotateX(66deg) rotateZ(-20deg);
+  box-shadow: 0 0 55px rgba(212,180,122,.08), inset 0 0 35px rgba(212,180,122,.06);
+}
+.hero-cup-card {
+  position: absolute;
+  width: 220px;
+  height: 290px;
+  right: 70px;
+  top: 72px;
+  background: url("https://kohicoffees.com/wp-content/uploads/2026/05/speciality-coffee-1.jpeg") center / cover;
+  border: 7px solid rgba(255,249,237,.92);
+  box-shadow: 22px 28px 60px rgba(0,0,0,.35);
+  transform: rotateY(-17deg) rotateZ(5deg);
+  animation: kohiCardFloat 7s ease-in-out infinite;
+}
+.hero-cup-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 45%, rgba(31,18,12,.72));
+}
+.hero-card-label {
+  position: absolute;
+  z-index: 1;
+  bottom: 15px;
+  left: 13px;
+  color: #fff9ed;
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+.floating-bean {
+  position: absolute;
+  width: 43px;
+  height: 68px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #a97945 0%, #4b2a19 48%, #24140f 100%);
+  box-shadow: 12px 17px 25px rgba(0,0,0,.28), inset 5px 4px 9px rgba(255,225,176,.25);
+  transform-style: preserve-3d;
+}
+.floating-bean::after {
+  content: "";
+  position: absolute;
+  left: 20px;
+  top: 7px;
+  height: 54px;
+  width: 10px;
+  border-left: 2px solid rgba(241,208,164,.6);
+  border-radius: 50%;
+  transform: rotate(12deg);
+}
+.bean-one { top: 25px; left: 5px; transform: rotate(28deg); animation: kohiBeanFloat 6s ease-in-out infinite; }
+.bean-two { right: 5px; top: 245px; width: 31px; height: 49px; transform: rotate(-38deg); animation: kohiBeanFloat 7s ease-in-out -2s infinite; }
+.bean-three { left: 25px; bottom: 5px; width: 25px; height: 40px; transform: rotate(62deg); animation: kohiBeanFloat 8s ease-in-out -3s infinite; }
+.hero-art-note {
+  position: absolute;
+  right: 0;
+  bottom: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  color: var(--cream);
+  text-align: right;
+  text-shadow: 0 2px 12px rgba(0,0,0,.45);
+}
+.hero-art-note span { font-size: 8px; letter-spacing: 2px; color: var(--gold); }
+.hero-art-note strong { font-family: var(--font-display); font-size: 24px; font-weight: 500; letter-spacing: .5px; }
+@keyframes kohiCardFloat {
+  0%, 100% { transform: translateY(0) rotateY(-17deg) rotateZ(5deg); }
+  50% { transform: translateY(-17px) rotateY(-12deg) rotateZ(2deg); }
+}
+@keyframes kohiBeanFloat {
+  0%, 100% { translate: 0 0; rotate: 0deg; }
+  50% { translate: 0 -18px; rotate: 12deg; }
+}
+.coffee-marquee {
+  overflow: hidden;
+  background: var(--green);
+  color: var(--cream);
+  padding: 19px 0;
+  border-top: 1px solid rgba(212,180,122,.25);
+  border-bottom: 1px solid rgba(212,180,122,.25);
+}
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: kohiMarquee 34s linear infinite;
+}
+.marquee-track span {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  white-space: nowrap;
+  padding-right: 34px;
+  font-size: 9px;
+  letter-spacing: 3px;
+  font-weight: 600;
+}
+.marquee-track b { color: var(--gold); font-size: 14px; }
+@keyframes kohiMarquee { to { transform: translateX(-50%); } }
+.menu-highlights {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 9%;
+  background: #E9DABC;
+}
+.menu-photo {
+  min-height: 500px;
+  background: url("https://kohicoffees.com/wp-content/uploads/2026/05/seasonal-offerings.jpg") center / cover;
+  box-shadow: 18px 18px 0 rgba(18,61,47,.12);
+  transition: transform .8s cubic-bezier(.2,.8,.2,1), filter .8s;
+}
+.menu-visual:hover .menu-photo { transform: translateY(-8px) scale(1.015); filter: saturate(1.08); }
+.menu-photo-caption {
+  padding-top: 18px;
+  font-size: 8px;
+  letter-spacing: 2px;
+  color: var(--green);
+}
+.menu-copy h2 {
+  font-family: var(--font-display);
+  font-size: clamp(65px, 7.5vw, 105px);
+  font-weight: 400;
+  line-height: .94;
+  letter-spacing: -2px;
+  margin-top: 34px;
+}
+.menu-copy h2 i { color: var(--green); font-weight: 400; }
+.menu-copy > p {
+  max-width: 410px;
+  margin-top: 25px;
+  color: #715a48;
+  font-size: 12px;
+  line-height: 2;
+}
+.menu-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-top: 30px;
+  max-width: 460px;
+}
+.menu-tags span {
+  padding: 10px 13px;
+  border: 1px solid rgba(18,61,47,.26);
+  color: var(--green);
+  font-size: 9px;
+  letter-spacing: .5px;
+  transition: background .25s, color .25s, transform .25s;
+}
+.menu-tags span:hover {
+  background: var(--green);
+  color: var(--cream);
+  transform: translateY(-3px);
+}
+.product-card { transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+.product-card:hover { transform: translateY(-8px); }
+.product-image { background-size: cover; transition: background-size .8s ease, filter .8s ease; }
+.product-card:hover .product-image { background-size: 112%; filter: saturate(1.1); }
+.about-photo, .sustain-photo, .location-image, .experience-image {
+  transition: transform 1s cubic-bezier(.2,.8,.2,1), filter .8s ease;
+}
+.about-visual:hover .about-photo,
+.sustain-image:hover .sustain-photo,
+.locations:hover .location-image { filter: saturate(1.08); }
+.hero-content h1, .welcome h2, .about h2, .mission h2, .section-heading h2 {
+  text-wrap: balance;
+}
+@media (max-width: 1100px) {
+  .hero-art { right: 4%; transform: scale(.82); transform-origin: right center; }
+}
+@media (max-width: 700px) {
+  .hero-art { display: none; }
+  .menu-highlights { grid-template-columns: 1fr; gap: 45px; }
+  .menu-photo { min-height: 340px; }
+  .menu-copy h2 { font-size: clamp(62px, 13vw, 88px); }
+  .marquee-track span { font-size: 8px; gap: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero-cup-card, .floating-bean, .marquee-track { animation: none !important; }
+}
+
+
+/* FINISHING MOTION + RESPONSIVE PRODUCT GRID */
+@media (min-width: 1101px) {
+  .product-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  .product-image { height: 330px; }
+}
+@media (min-width: 701px) and (max-width: 1100px) {
+  .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.about-photo, .sustain-photo, .location-image {
+  background-size: cover;
+  transition: filter .8s ease;
+}
+.product-image::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  border: 1px solid rgba(242,229,197,.0);
+  transition: border-color .5s ease, inset .5s ease;
+}
+.product-card:hover .product-image::before {
+  inset: 12px;
+  border-color: rgba(242,229,197,.55);
+}
