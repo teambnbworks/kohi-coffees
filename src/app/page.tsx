@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
 import Lenis from "lenis";
 import {
@@ -156,8 +156,61 @@ export default function Home() {
     };
   }, []);
 
+  const [introVisible, setIntroVisible] = useState(true);
+
+  useEffect(() => {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const alreadySeen = window.sessionStorage.getItem("kohi-intro-seen") === "1";
+    if (reducedMotion || alreadySeen) {
+      setIntroVisible(false);
+      return;
+    }
+    const timer = window.setTimeout(() => {
+      setIntroVisible(false);
+      window.sessionStorage.setItem("kohi-intro-seen", "1");
+    }, 2300);
+    return () => window.clearTimeout(timer);
+  }, []);
+
   return (
     <main>
+      {introVisible && (
+        <motion.div
+          className="kohi-intro"
+          initial={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          onAnimationComplete={() => {}}
+          aria-label="Kohi Coffees"
+        >
+          <motion.div
+            className="kohi-intro-ring"
+            initial={{ scale: 0.45, opacity: 0, rotate: -35 }}
+            animate={{ scale: 1, opacity: 1, rotate: 0 }}
+            transition={{ duration: 1.15, ease: [0.2, 0.8, 0.2, 1] }}
+          />
+          <motion.img
+            className="kohi-intro-logo"
+            src="https://kohicoffees.com/wp-content/uploads/2026/05/Kohi-Coffees.png"
+            alt="Kohi Coffees"
+            initial={{ opacity: 0, y: 18, scale: 0.92, filter: "blur(10px)" }}
+            animate={{ opacity: 1, y: 0, scale: 1, filter: "blur(0px)" }}
+            transition={{ duration: 0.95, delay: 0.25, ease: [0.2, 0.8, 0.2, 1] }}
+          />
+          <motion.div
+            className="kohi-intro-bean"
+            initial={{ opacity: 0, y: -24, rotate: -40 }}
+            animate={{ opacity: [0, 1, 1], y: [-24, 0, 34], rotate: [-40, 0, 32] }}
+            transition={{ duration: 1.5, delay: 0.25, ease: "easeInOut" }}
+          />
+          <motion.div
+            className="kohi-intro-line"
+            initial={{ scaleX: 0, opacity: 0 }}
+            animate={{ scaleX: 1, opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.7 }}
+          />
+        </motion.div>
+      )}
       <div className="cursor-glow" />
 
       {/* NAVIGATION */}
