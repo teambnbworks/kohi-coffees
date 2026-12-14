@@ -1424,12 +1424,9 @@ main {
   .product-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 .about-photo, .sustain-photo, .location-image {
-  background-size: 100% 100%;
-  transition: background-size 1s ease, filter .8s ease;
+  background-size: cover;
+  transition: filter .8s ease;
 }
-.about-visual:hover .about-photo,
-.sustain-image:hover .sustain-photo,
-.locations:hover .location-image { background-size: 112% 112%; }
 .product-image::before {
   content: "";
   position: absolute;
